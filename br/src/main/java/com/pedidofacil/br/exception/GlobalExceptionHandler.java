@@ -23,6 +23,24 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(resposta);
     }
 
+    @ExceptionHandler(ClienteNotFoundException.class)
+    public ResponseEntity<Map<String, Object>> handleClienteNotFound(ClienteNotFoundException ex) {
+        Map<String, Object> resposta = new HashMap<>();
+        resposta.put("status", HttpStatus.NOT_FOUND.value());
+        resposta.put("mensagem", ex.getMessage());
+        resposta.put("timestamp", LocalDateTime.now());
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(resposta);
+    }
+
+    @ExceptionHandler(PedidoNotFoundException.class)
+    public ResponseEntity<Map<String, Object>> handlePedidoNotFound(PedidoNotFoundException ex) {
+        Map<String, Object> resposta = new HashMap<>();
+        resposta.put("status", HttpStatus.NOT_FOUND.value());
+        resposta.put("mensagem", ex.getMessage());
+        resposta.put("timestamp", LocalDateTime.now());
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(resposta);
+    }
+
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<Map<String, Object>> handleValidacao(MethodArgumentNotValidException ex) {
         Map<String, String> erros = new HashMap<>();
